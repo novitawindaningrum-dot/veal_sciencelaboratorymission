@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Virtual English Adventure Lab</title>
+<link rel="stylesheet" href="css/style.css?v=developer-kicker-1">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ============================================================
+       PAGE 1 — SPLASH SCREEN
+  ============================================================ -->
+  <section class="screen active" id="screen-splash">
+    <div class="lab-frame splash-frame splash-image-opening">
+      <img
+        class="splash-bg-image"
+        src="assets/images/splash/veal_splash_lab.png"
+        alt="Virtual English Adventure Lab science laboratory splash screen"
+      >
+      <div class="splash-image-vignette" aria-hidden="true"></div>
+      <div class="splash-scientist-light" aria-hidden="true"></div>
+      <div class="splash-float-deco splash-deco-atom" aria-hidden="true">⚛</div>
+      <div class="splash-float-deco splash-deco-molecule" aria-hidden="true">🧬</div>
+      <div class="splash-float-deco splash-deco-bubble" aria-hidden="true">🫧</div>
+      <div class="splash-float-deco splash-deco-flask" aria-hidden="true">⚗️</div>
+      <div class="splash-float-deco splash-deco-sparkle" aria-hidden="true">✨</div>
+
+      <div class="splash-start-panel">
+        <p class="splash-welcome">Welcome to Your Science Adventure!</p>
+        <p class="splash-badge">Science Laboratory Mission</p>
+        <h1 class="splash-image-title">
+          <span>Virtual English</span>
+          <strong>Adventure Lab</strong>
+        </h1>
+        <p class="splash-image-subtitle">Explore. Learn. Achieve.</p>
+
+        <button class="btn btn-primary btn-start" id="btnStartMission" disabled>
+          Click to Start <span class="play-badge">▶</span>
+        </button>
+
+        <div class="loading-wrap splash-image-loading">
+          <div class="loading-row">
+            <p class="loading-label">Preparing your laboratory<span id="loadingDots">...</span></p>
+            <p class="loading-pct" id="splashPct">0%</p>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="splashProgress"></div>
+          </div>
+          <p class="splash-audio-hint" id="splashAudioHint">Sound starts on click.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE 2 — MISSION CONTROL (HOME)
+  ============================================================ -->
+  <section class="screen" id="screen-home">
+    <div class="lab-frame">
+      <header class="app-header">
+        <button class="icon-btn" id="btnMenu" aria-label="Menu">&#9776;</button>
+        <div class="header-title">
+          <span class="header-title-main">Virtual English Adventure Lab</span>
+          <span class="header-title-sub">Science Laboratory Mission</span>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn js-sound-toggle" id="btnSound" aria-label="Sound">&#128266;</button>
+          <button class="icon-btn" id="btnSettings" aria-label="Settings">&#9881;</button>
+        </div>
+      </header>
+
+      <div class="home-body">
+        <div class="home-lab-panel">
+          <div class="hero-card">
+            <div class="hero-text">
+              <span class="hero-kicker">Virtual Laboratory Mission</span>
+              <h2>Hello Young Scientist!</h2>
+              <p>Step into the VEAL lab and prepare your Procedure Text experiment.</p>
+            </div>
+          </div>
+
+          <div class="progress-card">
+            <div class="progress-card-icon">
+              <img src="assets/icons/book.png" alt="Mission Briefing">
+            </div>
+            <div class="progress-card-body">
+              <div class="progress-card-top">
+                <span>Your Progress</span>
+                <span id="homeProgressPct">0%</span>
+              </div>
+              <div class="progress-track thin">
+                <div class="progress-fill" id="homeProgressFill"></div>
+              </div>
+            </div>
+            <div class="progress-card-mascot">
+              <img src="assets/icons/achievement.png" alt="Achievement">
+            </div>
+          </div>
+
+          <div class="menu-grid">
+            <button class="menu-card menu-purple" data-goto="briefing">
+              <span class="menu-icon"><img src="assets/icons/book.png" alt=""></span>
+              <span class="menu-title">Mission Briefing</span>
+              <span class="menu-sub">Learn the theory</span>
+            </button>
+            <button class="menu-card menu-peach" data-goto="procedure">
+              <span class="menu-icon"><img src="assets/icons/procedure.png" alt=""></span>
+              <span class="menu-title">Mission Procedure</span>
+              <span class="menu-sub">Steps and instructions</span>
+            </button>
+            <button class="menu-card menu-mint" data-goto="mission">
+              <span class="menu-icon"><img src="assets/icons/science.png" alt=""></span>
+              <span class="menu-title">Science Mission</span>
+              <span class="menu-sub">Do the experiment</span>
+            </button>
+            <button class="menu-card menu-coral" data-goto="challenge">
+              <span class="menu-icon"><img src="assets/icons/challenge.png" alt=""></span>
+              <span class="menu-title">Mission Challenge</span>
+              <span class="menu-sub">Test your knowledge</span>
+            </button>
+            <button class="menu-card menu-yellow" data-goto="achievement" id="cardAchievement">
+              <span class="menu-icon"><img src="assets/icons/achievement.png" alt=""></span>
+              <span class="menu-title">Achievement</span>
+              <span class="menu-sub">See your badges</span>
+            </button>
+            <button class="menu-card menu-blue" data-goto="developer">
+              <span class="menu-icon"><img src="assets/icons/developer.png" alt=""></span>
+              <span class="menu-title">Developer</span>
+              <span class="menu-sub">About the developer</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="home-character-stage" aria-label="VEAL virtual laboratory guide">
+          <div class="home-speech-bubble">
+            <p>Hello Young Scientist!</p>
+            <p>Welcome to VEAL!</p>
+            <p>Today we will learn Procedure Text through a virtual laboratory experiment.</p>
+            <p>Choose a mission menu to begin your adventure!</p>
+          </div>
+          <img class="home-scientist" src="assets/images/home/young_scientist_sprint3.png" alt="Young male scientist">
+          <img class="home-robot" src="assets/images/home/ai_robot_sprint3.png" alt="Cute AI robot">
+          <span class="home-glow home-glow-a" aria-hidden="true"></span>
+          <span class="home-glow home-glow-b" aria-hidden="true"></span>
+          <span class="home-sparkle sparkle-a" aria-hidden="true"></span>
+          <span class="home-sparkle sparkle-b" aria-hidden="true"></span>
+          <span class="home-sparkle sparkle-c" aria-hidden="true"></span>
+        </div>
+      </div>
+      <footer class="app-footer">
+        <button class="link-btn" id="btnResetProgress"><span aria-hidden="true">&#8635;</span> Reset Progress</button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE 3 — MISSION BRIEFING (THEORY)
+  ============================================================ -->
+  <section class="screen" id="screen-briefing">
+    <div class="lab-frame">
+      <header class="app-header header-sub">
+        <button class="icon-btn" data-goto="home">←</button>
+        <div class="header-title"><span class="header-title-main">Mission Briefing</span></div>
+        <div class="header-actions">
+          <button class="icon-btn" data-goto="home">🏠</button>
+          <button class="icon-btn js-sound-toggle" id="btnSound2" aria-label="Sound">🔊</button>
+        </div>
+      </header>
+
+      <div class="tab-row" id="briefingTabs">
+        <button class="tab-btn active" data-tab="0"><span class="tab-icon">📖</span>Definition</button>
+        <button class="tab-btn" data-tab="1"><span class="tab-icon">🧩</span>Structure</button>
+        <button class="tab-btn" data-tab="2"><span class="tab-icon">Aa</span>Language Features</button>
+        <button class="tab-btn" data-tab="3"><span class="tab-icon">📦</span>Vocabulary</button>
+        <button class="tab-btn" data-tab="4"><span class="tab-icon">❓</span>Mini Quiz</button>
+      </div>
+
+      <div class="tab-panels" id="briefingPanels">
+
+        <!-- TAB 0: Definition -->
+        <div class="tab-panel active" data-panel="0">
+          <div class="briefing-scroll">
+            <div class="content-card lavender-card icon-card">
+              <span class="card-badge">📖</span>
+              <div>
+                <h3>Definition</h3>
+                <p>A procedure text is a text that tells us how to do something through a sequence of steps or instructions.</p>
+              </div>
+            </div>
+            <div class="content-card social-card icon-card">
+              <span class="card-badge">🎯</span>
+              <div>
+                <h3>Social Function</h3>
+                <p>To describe how something is done through a series of steps, actions, or stages — for example, a science experiment, a recipe, or how to operate a machine.</p>
+              </div>
+            </div>
+            <div class="content-card example-card example-card-expandable" id="exampleProcedureCard">
+              <div class="example-card-head">
+                <h3>📝 Example Procedure Text <span class="example-tag">How to make a simple solution.</span></h3>
+                <button class="btn btn-small btn-pink" id="btnSeeExample">Show Example ▾</button>
+              </div>
+              <div class="example-card-body" id="exampleProcedureBody">
+                <p class="example-goal"><b>Goal:</b> To make a simple blue colour-changing solution.</p>
+                <p class="example-subhead"><b>Materials:</b></p>
+                <ul class="example-materials">
+                  <li>🥽 Safety goggles</li>
+                  <li>🧤 Gloves</li>
+                  <li>🧪 Beaker</li>
+                  <li>💧 Blue solution</li>
+                  <li>🥄 Stirrer</li>
+                </ul>
+                <p class="example-subhead"><b>Steps:</b></p>
+                <ol class="example-steps">
+                  <li>Wear your safety goggles and gloves.</li>
+                  <li>Prepare the beaker on the table.</li>
+                  <li>Pour the blue solution into the beaker.</li>
+                  <li>Stir the solution carefully with a spoon.</li>
+                  <li>Observe the reaction closely.</li>
+                  <li>Record your result in your notebook.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 1: Structure -->
+        <div class="tab-panel" data-panel="1">
+          <div class="briefing-scroll">
+            <p class="tab-intro">Generic Structure — tap each part to see an example 👇</p>
+            <div class="accordion" id="structureAccordion">
+              <button class="accordion-item struct-1" data-acc="0">
+                <span class="structure-num">1</span>
+                <span class="accordion-head"><b>Goal</b><small>The purpose or aim of the procedure.</small></span>
+                <span class="accordion-chevron">▾</span>
+              </button>
+              <div class="accordion-panel" data-accpanel="0">
+                <p class="example-text">"To make a simple blue colour-changing solution."</p>
+              </div>
+
+              <button class="accordion-item struct-2" data-acc="1">
+                <span class="structure-num">2</span>
+                <span class="accordion-head"><b>Materials / Tools</b><small>The list of items needed to complete the procedure.</small></span>
+                <span class="accordion-chevron">▾</span>
+              </button>
+              <div class="accordion-panel" data-accpanel="1">
+                <p class="example-text">🥽 Goggles · 🧤 Gloves · 🧪 Beaker · 💧 Solution · 🥄 Stirrer</p>
+              </div>
+
+              <button class="accordion-item struct-3" data-acc="2">
+                <span class="structure-num">3</span>
+                <span class="accordion-head"><b>Steps</b><small>A sequence of instructions arranged in the correct order.</small></span>
+                <span class="accordion-chevron">▾</span>
+              </button>
+              <div class="accordion-panel" data-accpanel="2">
+                <p class="example-text">"First, wear your goggles. Next, pour the solution. Then, stir carefully. Finally, record the result."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Language Features -->
+        <div class="tab-panel" data-panel="2">
+          <div class="briefing-scroll">
+            <p class="tab-intro">Language Features — tap a card to flip it 👇</p>
+            <div class="lang-grid" id="langFeatureGrid">
+              <div class="flip-card" data-flip>
+                <div class="flip-card-inner">
+                  <div class="flip-card-face flip-front lf-purple">
+                    <h3>🗣️ Imperative Sentences</h3>
+                    <p>Commands that tell someone what to do.</p>
+                  </div>
+                  <div class="flip-card-face flip-back lf-purple">
+                    <p class="example-text">"Pour the solution into the beaker."</p>
+                    <p class="example-text">"Wear your goggles before starting."</p>
+                  </div>
+                </div>
+              </div>
+              <div class="flip-card" data-flip>
+                <div class="flip-card-inner">
+                  <div class="flip-card-face flip-front lf-mint">
+                    <h3>⚡ Action Verbs</h3>
+                    <p>Verbs that show a physical action to perform.</p>
+                  </div>
+                  <div class="flip-card-face flip-back lf-mint">
+                    <p class="example-text">wear · pour · stir · mix · observe · record</p>
+                  </div>
+                </div>
+              </div>
+              <div class="flip-card" data-flip>
+                <div class="flip-card-inner">
+                  <div class="flip-card-face flip-front lf-peach">
+                    <h3>🔢 Sequence Words</h3>
+                    <p>Words that show the order of steps.</p>
+                  </div>
+                  <div class="flip-card-face flip-back lf-peach">
+                    <p class="example-text">first · next · then · after that · finally</p>
+                  </div>
+                </div>
+              </div>
+              <div class="flip-card" data-flip>
+                <div class="flip-card-inner">
+                  <div class="flip-card-face flip-front lf-coral">
+                    <h3>🦺 Safety Instructions</h3>
+                    <p>Warnings that keep you safe during the activity.</p>
+                  </div>
+                  <div class="flip-card-face flip-back lf-coral">
+                    <p class="example-text">"Always wear safety goggles and gloves."</p>
+                    <p class="example-text">"Never taste the solution."</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Vocabulary -->
+        <div class="tab-panel" data-panel="3">
+          <div class="briefing-scroll">
+            <p class="tab-intro">Vocabulary Cards — tap a card to reveal an example sentence 👇</p>
+            <div class="vocab-grid" id="vocabGrid"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Mini Quiz -->
+        <div class="tab-panel" data-panel="4">
+          <div class="briefing-scroll">
+            <div class="content-card mini-quiz-colorful" id="miniQuizCard">
+              <span class="card-badge">❓</span>
+              <h3>Mini Quiz</h3>
+              <p class="mini-quiz-q" id="miniQuizQ">Which word below is an action verb?</p>
+              <div class="mini-quiz-options" id="miniQuizOptions"></div>
+              <p class="mini-quiz-feedback" id="miniQuizFeedback"></p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <footer class="briefing-footer">
+        <button class="btn btn-outline" id="btnBriefingBack">‹ Back</button>
+        <span class="page-indicator" id="briefingIndicator">1 / 5</span>
+        <button class="btn btn-primary" id="btnBriefingNext">Next ›</button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE 4 — MISSION PROCEDURE (STEPS)
+  ============================================================ -->
+  <section class="screen" id="screen-procedure">
+    <div class="lab-frame">
+      <header class="app-header header-sub">
+        <button class="icon-btn" data-goto="home">←</button>
+        <div class="header-title"><span class="header-title-main">Mission Procedure</span></div>
+        <div class="header-actions">
+          <button class="icon-btn" data-goto="home">🏠</button>
+          <button class="icon-btn js-sound-toggle" type="button" aria-label="Sound">🔊</button>
+        </div>
+      </header>
+
+      <div class="timeline" id="procedureTimeline"></div>
+
+      <footer class="procedure-footer">
+        <button class="btn btn-primary btn-wide" data-goto="mission">🧪 START MISSION</button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE 5 — SCIENCE MISSION (SIMULATION)
+  ============================================================ -->
+  <section class="screen" id="screen-mission">
+    <div class="lab-frame lab-frame-dark">
+      <header class="app-header header-sub">
+        <button class="icon-btn" data-goto="home">←</button>
+        <div class="header-title"><span class="header-title-main">Science Mission</span></div>
+        <div class="header-actions">
+          <button class="icon-btn" data-goto="home">🏠</button>
+          <button class="icon-btn js-sound-toggle" type="button" aria-label="Sound">🔊</button>
+        </div>
+      </header>
+
+      <div class="mission-status">
+        <span class="mission-status-chip" id="missionStepLabel">Mission 1 of 7</span>
+        <div class="progress-track thin"><div class="progress-fill mint" id="missionProgressFill"></div></div>
+        <span class="mission-status-chip mission-milestone-chip" id="missionMilestoneLabel">Safety Gear</span>
+        <span class="mission-status-chip mission-xp-chip" id="missionXpBadge">⭐ 0 XP</span>
+      </div>
+
+      <div class="task-pill-wrap">
+        <img class="mission-task-robot" src="assets/images/mission/robot_commander.png" alt="Robot mission commander">
+        <span class="task-pill step-badge">Commander Brief</span>
+        <p class="task-text" id="missionTaskText">Wear safety goggles before entering the laboratory.</p>
+      </div>
+
+      <div class="prep-stage" id="prepStage">
+
+        <!-- LEFT SIDE (40%) — Laboratory assistant + workbench -->
+        <div class="prep-left" id="prepLeft">
+          <div class="assistant-zone" id="assistantZone">
+            <svg class="assistant-svg" id="assistantSvg" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="100" cy="288" rx="58" ry="9" fill="rgba(40,25,80,.18)"/>
+
+              <rect x="72" y="220" width="22" height="60" rx="10" fill="#5f5482"/>
+              <rect x="106" y="220" width="22" height="60" rx="10" fill="#5f5482"/>
+
+              <path id="charBody" d="M62 150 Q100 132 138 150 L146 232 Q100 248 54 232 Z" fill="#7fe3c0"/>
+
+              <g id="charArmLeft" style="transform-origin:74px 156px;">
+                <rect x="46" y="150" width="20" height="70" rx="10" fill="#f6c9a0"/>
+              </g>
+              <g id="charArmRight" style="transform-origin:126px 156px;">
+                <rect x="134" y="150" width="20" height="70" rx="10" fill="#f6c9a0"/>
+              </g>
+
+              <circle id="handLeft" cx="56" cy="222" r="13" fill="#f6c9a0"/>
+              <circle id="handRight" cx="144" cy="222" r="13" fill="#f6c9a0"/>
+
+              <rect x="90" y="118" width="20" height="24" rx="6" fill="#f6c9a0"/>
+
+              <circle cx="100" cy="90" r="46" fill="#f6c9a0"/>
+              <path d="M54 88 Q50 34 100 34 Q150 34 146 88 Q140 56 100 56 Q60 56 54 88Z" fill="#5a3fc0"/>
+
+              <g id="charBrows">
+                <rect id="browLeft" x="76" y="76" width="18" height="5" rx="2.5" fill="#3a2e5c"/>
+                <rect id="browRight" x="106" y="76" width="18" height="5" rx="2.5" fill="#3a2e5c"/>
+              </g>
+
+              <g id="charEyes">
+                <circle cx="85" cy="90" r="6" fill="#3a2e5c"/>
+                <circle cx="115" cy="90" r="6" fill="#3a2e5c"/>
+              </g>
+
+              <g id="charCheeks" opacity="0">
+                <circle cx="76" cy="102" r="7" fill="#ff9fb3"/>
+                <circle cx="124" cy="102" r="7" fill="#ff9fb3"/>
+              </g>
+
+              <path id="mouthNeutral" d="M86 108 Q100 112 114 108" stroke="#3a2e5c" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path id="mouthSmile" d="M84 106 Q100 122 116 106" stroke="#3a2e5c" stroke-width="4" fill="none" stroke-linecap="round" opacity="0"/>
+              <path id="mouthConfused" d="M88 112 Q100 106 112 112" stroke="#3a2e5c" stroke-width="4" fill="none" stroke-linecap="round" opacity="0"/>
+
+              <g id="overlayGoggles" class="equip-overlay">
+                <rect x="70" y="80" width="60" height="8" rx="4" fill="#3a2e5c"/>
+                <circle cx="85" cy="90" r="15" fill="rgba(127,227,192,.55)" stroke="#3a2e5c" stroke-width="3.5"/>
+                <circle cx="115" cy="90" r="15" fill="rgba(127,227,192,.55)" stroke="#3a2e5c" stroke-width="3.5"/>
+              </g>
+
+              <g id="overlayCoat" class="equip-overlay">
+                <path d="M58 146 Q100 128 142 146 L152 234 Q100 252 48 234 Z" fill="#fbfdff" stroke="#dbe6f5" stroke-width="2"/>
+                <rect x="44" y="148" width="20" height="66" rx="10" fill="#fbfdff" stroke="#dbe6f5" stroke-width="2"/>
+                <rect x="136" y="148" width="20" height="66" rx="10" fill="#fbfdff" stroke="#dbe6f5" stroke-width="2"/>
+                <path d="M92 148 L100 168 L108 148" fill="none" stroke="#dbe6f5" stroke-width="3"/>
+                <circle cx="100" cy="196" r="4" fill="#c9b8f7"/>
+                <circle cx="100" cy="214" r="4" fill="#c9b8f7"/>
+              </g>
+
+              <g id="overlayGloves" class="equip-overlay">
+                <circle cx="56" cy="222" r="15" fill="#7c5cf0"/>
+                <circle cx="144" cy="222" r="15" fill="#7c5cf0"/>
+              </g>
+            </svg>
+
+            <div class="confused-bubble" id="confusedBubble">❓</div>
+          </div>
+
+          <div class="prep-table" id="prepTable">
+            <div class="beaker-slot" id="beakerSlot">
+              <div class="beaker" id="tableBeaker">
+                <div class="beaker-liquid" id="beakerLiquid"></div>
+                <div class="beaker-rod" id="beakerRod"></div>
+              </div>
+            </div>
+            <span class="table-hint" id="tableHint">Prepare your workbench here</span>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE (60%) — Equipment tray (icons only, no labels) -->
+        <div class="prep-right" id="prepRight">
+          <div class="equipment-grid" id="equipmentGrid"></div>
+        </div>
+      </div>
+
+      <div class="mission-feedback" id="missionFeedback"></div>
+
+      <footer class="mission-footer">
+        <button class="btn btn-outline btn-small" id="btnMissionReset">↺ Reset</button>
+        <p class="mission-hint-text">Drag or tap the correct item for this step.</p>
+        <button class="btn btn-small btn-yellow" id="btnMissionHint">💡 Hint</button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE 6 — MISSION CHALLENGE (QUIZ)
+  ============================================================ -->
+  <section class="screen" id="screen-challenge">
+    <div class="lab-frame">
+      <header class="app-header header-sub">
+        <button class="icon-btn" data-goto="home">←</button>
+        <div class="header-title"><span class="header-title-main">Mission Challenge</span></div>
+        <div class="header-actions">
+          <button class="icon-btn" data-goto="home">🏠</button>
+          <button class="icon-btn js-sound-toggle" type="button" aria-label="Sound">🔊</button>
+        </div>
+      </header>
+
+      <!-- PHASE 1 — INTRODUCTION -->
+      <div class="challenge-phase challenge-intro" id="challengeIntroPhase">
+        <div class="challenge-intro-card">
+          <div class="challenge-intro-icon challenge-scientist-avatar">
+            <img src="assets/images/hero/hero_scientist_transparent.png" alt="Young scientist challenge avatar">
+          </div>
+          <h2 class="challenge-intro-title">Final Scientist Assessment</h2>
+          <p class="challenge-intro-text">Show everything you've learned in the lab! Answer 8 varied questions about vocabulary, procedures, and laboratory safety to earn your final score and XP.</p>
+          <ul class="challenge-intro-stats">
+            <li><span class="ci-stat-icon">📋</span> 8 Questions</li>
+            <li><span class="ci-stat-icon">⭐</span> Earn XP for every correct answer</li>
+            <li><span class="ci-stat-icon">🏆</span> Unlock your Achievement badge</li>
+          </ul>
+          <button class="btn btn-primary btn-start" id="btnStartChallenge">🚀 Start Assessment</button>
+        </div>
+      </div>
+
+      <!-- PHASE 2 — QUESTIONS -->
+      <div class="challenge-phase challenge-quiz" id="challengeQuizPhase">
+        <div class="challenge-status-bar">
+          <span class="mission-status-chip" id="quizCounterLabel">Question 1 of 8</span>
+          <div class="progress-track thin"><div class="progress-fill mint" id="quizProgressFill"></div></div>
+          <span class="mission-status-chip mission-xp-chip" id="quizXpBadge">⭐ 0 XP</span>
+        </div>
+
+        <div class="quiz-nav" id="quizNav"></div>
+
+        <div class="content-card quiz-card">
+          <span class="task-pill step-badge" id="quizTypeBadge">Multiple Choice</span>
+          <p class="quiz-question" id="quizQuestion"></p>
+          <div class="quiz-answer-area" id="quizAnswerArea"></div>
+          <p class="quiz-feedback" id="quizFeedback"></p>
+        </div>
+
+        <footer class="briefing-footer">
+          <button class="btn btn-outline" id="btnQuizBack">‹ Back</button>
+          <span class="page-indicator" id="quizScoreLabel">Score: 0</span>
+          <button class="btn btn-primary" id="btnQuizNext">Next ›</button>
+        </footer>
+      </div>
+
+      <!-- PHASE 3 — SUMMARY -->
+      <div class="challenge-phase challenge-summary" id="challengeSummaryPhase">
+        <div class="challenge-summary-card">
+          <div class="challenge-summary-icon" id="summaryIcon">🎉</div>
+          <h2 class="challenge-summary-title">Assessment Complete!</h2>
+          <div class="challenge-summary-stats">
+            <div class="summary-stat">
+              <span class="summary-stat-num" id="summaryScore">0</span>
+              <span class="summary-stat-label">Final Score</span>
+            </div>
+            <div class="summary-stat">
+              <span class="summary-stat-num" id="summaryXp">0</span>
+              <span class="summary-stat-label">XP Earned</span>
+            </div>
+            <div class="summary-stat">
+              <span class="summary-stat-num" id="summaryCorrect">0/8</span>
+              <span class="summary-stat-label">Correct Answers</span>
+            </div>
+          </div>
+          <p class="challenge-summary-msg" id="summaryMessage"></p>
+          <button class="btn btn-primary btn-start" id="btnViewAchievement">View Achievements 🏆</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE 7 — ACHIEVEMENT
+  ============================================================ -->
+  <section class="screen" id="screen-achievement">
+    <div class="lab-frame achievement-frame">
+      <header class="app-header header-sub transparent-header">
+        <button class="icon-btn" data-goto="home">←</button>
+        <div class="header-title"><span class="header-title-main">Achievement</span></div>
+        <div class="header-actions">
+          <button class="icon-btn" data-goto="home">🏠</button>
+          <button class="icon-btn js-sound-toggle" type="button" aria-label="Sound">🔊</button>
+        </div>
+      </header>
+
+      <div class="achievement-body">
+        <h1 class="mission-complete-title">MISSION COMPLETE!</h1>
+        <div class="stars-row">
+          <span class="star" id="star1">⭐</span>
+          <span class="star" id="star2">⭐</span>
+          <span class="star" id="star3">⭐</span>
+        </div>
+        <p class="score-label">Your Score</p>
+        <p class="score-value"><span id="achievementScore">0</span> / 100</p>
+
+        <div class="badge-card">
+          <div class="badge-icon">🛡️</div>
+          <div>
+            <p class="badge-title">Young Scientist Badge</p>
+            <p class="badge-sub">Great job! You have completed the mission successfully.</p>
+          </div>
+        </div>
+
+        <div class="achievement-actions">
+          <button class="btn btn-outline" id="btnReplayMission">↺ Replay Mission</button>
+          <button class="btn btn-primary" data-goto="certificate">📜 Get Certificate</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE 8 — CERTIFICATE
+  ============================================================ -->
+  <section class="screen" id="screen-certificate">
+    <div class="lab-frame">
+      <header class="app-header header-sub">
+        <button class="icon-btn" data-goto="achievement">←</button>
+        <div class="header-title"><span class="header-title-main">Certificate</span></div>
+        <div class="header-actions">
+          <button class="icon-btn" data-goto="home">🏠</button>
+        </div>
+      </header>
+
+      <div class="certificate-wrap">
+        <div class="certificate" id="certificate">
+          <div class="cert-border">
+            <div class="cert-icon">🏅</div>
+            <p class="cert-eyebrow">Certificate of Achievement</p>
+            <p class="cert-presented">This certificate is proudly presented to</p>
+            <p class="cert-name" id="certName">Young Scientist</p>
+            <p class="cert-body">for successfully completing the</p>
+            <p class="cert-mission">Virtual English Adventure Lab — Science Laboratory Mission</p>
+            <div class="cert-meta-row">
+              <div><span class="cert-meta-label">Score</span><span class="cert-meta-value" id="certScore">0/100</span></div>
+              <div><span class="cert-meta-label">Date</span><span class="cert-meta-value" id="certDate">-</span></div>
+            </div>
+            <div class="cert-signature">
+              <p class="cert-sign-name">Novita Windaningrum, S.Pd.</p>
+              <p class="cert-sign-role">Developer</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cert-form no-print">
+          <label for="studentNameInput">Student Name</label>
+          <input type="text" id="studentNameInput" placeholder="Enter your name">
+          <button class="btn btn-primary" id="btnPrintCert">🖨️ Print Certificate</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAGE 9 — DEVELOPER
+  ============================================================ -->
+  <section class="screen" id="screen-developer">
+    <div class="lab-frame">
+      <header class="app-header header-sub">
+        <button class="icon-btn" data-goto="home">←</button>
+        <div class="header-title"><span class="header-title-main">Developer</span></div>
+        <div class="header-actions">
+          <button class="icon-btn" data-goto="home">🏠</button>
+          <button class="icon-btn js-sound-toggle" type="button" aria-label="Sound">🔊</button>
+        </div>
+      </header>
+
+      <div class="developer-body">
+        <div class="developer-credit-scene">
+          <div class="credit-bg-deco credit-deco-atom">⚛</div>
+          <div class="credit-bg-deco credit-deco-dna">🧬</div>
+          <div class="credit-bg-deco credit-deco-flask">⚗️</div>
+          <div class="credit-bg-deco credit-deco-sparkle">✨</div>
+
+          <div class="developer-card">
+            <p class="dev-kicker">Meet the Developer</p>
+            <div class="dev-photo-wrap">
+              <div class="dev-photo-halo"></div>
+              <div class="dev-photo">
+                <img
+                  src="assets/images/developer/developer_novita.png"
+                  alt="Novita Windaningrum, S.Pd."
+                  loading="lazy"
+                >
+              </div>
+            </div>
+            <h2 class="dev-name">Novita Windaningrum, S.Pd.</h2>
+            <p class="dev-role">English Teacher</p>
+            <div class="dev-divider"></div>
+            <p class="dev-app-name">Virtual English Adventure Lab</p>
+            <p class="dev-app-sub">Science Laboratory Mission</p>
+            <span class="dev-version">Version 1.0</span>
+          </div>
+
+          <div class="reference-card">
+            <p class="dev-kicker">References</p>
+            <ol class="reference-list">
+              <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2022). <cite>Bahasa Inggris: Work in Progress untuk SMA/SMK/MA Kelas X</cite>. Pusat Perbukuan.</li>
+              <li>Badan Standar, Kurikulum, dan Asesmen Pendidikan. (2022). <cite>Capaian Pembelajaran Mata Pelajaran Bahasa Inggris Fase E untuk SMA/MA/SMK/MAK</cite>. Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi.</li>
+              <li>Anderson, M., &amp; Anderson, K. (1997). <cite>Text Types in English 1</cite>. Macmillan Education Australia.</li>
+              <li>Gerot, L., &amp; Wignell, P. (1994). <cite>Making Sense of Functional Grammar</cite>. Gerd Stabler.</li>
+              <li>Knapp, P., &amp; Watkins, M. (2005). <cite>Genre, Text, Grammar: Technologies for Teaching and Assessing Writing</cite>. UNSW Press.</li>
+              <li>OpenAI. (2026). <cite>ChatGPT</cite> [Large language model]. OpenAI.</li>
+            </ol>
+
+            <div class="ai-assistance-note">
+              <h3>AI Assistance Note</h3>
+              <p>This learning media was developed with the assistance of generative AI to support the development of ideas, text, code, and visual/audio assets. All learning content has been reviewed and adjusted by the developer.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Mission Map Modal -->
+<div class="veal-modal-overlay" id="missionMapModal" aria-hidden="true">
+  <div class="veal-modal mission-map-modal" role="dialog" aria-modal="true" aria-labelledby="missionMapTitle">
+    <div class="veal-modal-head">
+      <h2 id="missionMapTitle">🗺 Mission Map</h2>
+      <button class="modal-x-btn" type="button" data-close-modal="missionMapModal" aria-label="Close Mission Map">×</button>
+    </div>
+    <div class="mission-map-list" id="missionMapList"></div>
+    <div class="modal-progress">
+      <div class="modal-progress-top">
+        <span>Overall Progress</span>
+        <strong id="missionMapProgressPct">0%</strong>
+      </div>
+      <div class="progress-track thin">
+        <div class="progress-fill" id="missionMapProgressFill"></div>
+      </div>
+    </div>
+    <button class="btn btn-outline modal-close-btn" type="button" data-close-modal="missionMapModal">Close</button>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="veal-modal-overlay" id="settingsModal" aria-hidden="true">
+  <div class="veal-modal settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="veal-modal-head">
+      <h2 id="settingsTitle">⚙ Settings</h2>
+      <button class="modal-x-btn" type="button" data-close-modal="settingsModal" aria-label="Close Settings">×</button>
+    </div>
+
+    <div class="settings-stack">
+      <div class="settings-row">
+        <div>
+          <strong>🔊 Sound Effect</strong>
+          <span id="soundSettingLabel">ON</span>
+        </div>
+        <button class="toggle-switch is-on" type="button" id="toggleSoundSetting" aria-pressed="true">
+          <span></span>
+        </button>
+      </div>
+
+      <div class="settings-row">
+        <div>
+          <strong>🎵 Background Music</strong>
+          <span id="musicSettingLabel">OFF</span>
+        </div>
+        <button class="toggle-switch" type="button" id="toggleMusicSetting" aria-pressed="false">
+          <span></span>
+        </button>
+      </div>
+
+      <div class="settings-row readonly">
+        <div>
+          <strong>🎨 Theme</strong>
+          <span>Colorful Pastel</span>
+        </div>
+        <span class="readonly-badge">Read Only</span>
+      </div>
+
+      <div class="settings-row danger-row">
+        <div>
+          <strong>🔄 Reset Progress</strong>
+          <span>Clear all learning progress</span>
+        </div>
+        <button class="btn btn-pink btn-small" type="button" id="settingsResetBtn">Reset</button>
+      </div>
+
+      <div class="settings-about">
+        <strong>ℹ About the App</strong>
+        <p>Virtual English Adventure Lab</p>
+        <p>Version 1.0</p>
+        <p>Developer</p>
+        <p>Novita Windaningrum, S.Pd.</p>
+        <p>Senior High School English Teacher</p>
+      </div>
+    </div>
+
+    <div class="settings-confirm" id="settingsResetConfirm" aria-hidden="true">
+      <div class="settings-confirm-box">
+        <h3>Reset Progress?</h3>
+        <p>Are you sure you want to clear all learning progress?</p>
+        <div class="settings-confirm-actions">
+          <button class="btn btn-outline btn-small" type="button" id="settingsResetCancel">Cancel</button>
+          <button class="btn btn-pink btn-small" type="button" id="settingsResetConfirmBtn">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-outline modal-close-btn" type="button" data-close-modal="settingsModal">Close</button>
+  </div>
+</div>
+
+<!-- Reusable Dialog -->
+<div class="dialog-overlay" id="dialogOverlay">
+  <div class="dialog-box" id="dialogBox">
+    <div class="dialog-icon" id="dialogIcon">✅</div>
+    <h3 class="dialog-title" id="dialogTitle">Correct!</h3>
+    <p class="dialog-text" id="dialogText">Great job, Young Scientist!</p>
+    <button class="btn btn-primary" id="dialogClose">Continue</button>
+  </div>
+</div>
+
+<!-- Reusable Notification Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
